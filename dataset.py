@@ -39,7 +39,7 @@ class lmdbDataset(Dataset):
         return self.nSamples
 
     def __getitem__(self, index):
-        assert index <= len(self), 'index range error'
+        assert index < len(self), 'index range error'
         index += 1
         with self.env.begin(write=False) as txn:
             img_key = 'image-%09d' % index
