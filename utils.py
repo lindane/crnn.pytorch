@@ -110,6 +110,9 @@ class averager(object):
         self.n_count = 0
         self.sum = 0
 
+    def count(self):
+        return self.n_count
+
     def val(self):
         res = 0
         if self.n_count != 0:

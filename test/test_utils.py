@@ -80,11 +80,13 @@ class utilsTestCase(unittest.TestCase):
         acc.add(Variable(torch.Tensor([1, 2])))
         acc.add(Variable(torch.Tensor([[5, 6]])))
         assert acc.val() == 3.5
+        assert acc.count() == 4
 
         acc = utils.averager()
         acc.add(torch.Tensor([1, 2]))
         acc.add(torch.Tensor([[5, 6]]))
         assert acc.val() == 3.5
+        assert acc.count() == 4
 
     def checkAssureRatio(self):
         img = torch.Tensor([[1], [3]]).view(1, 1, 2, 1)
