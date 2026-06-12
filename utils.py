@@ -47,8 +47,8 @@ class strLabelConverter(object):
             length = [len(text)]
         elif isinstance(text, collections.Iterable):
             length = [len(s) for s in text]
-            text = ''.join(text)
-            text, _ = self.encode(text)
+            text, _ = self.encode(''.join(text))
+            return (text, torch.IntTensor(length))
         return (torch.IntTensor(text), torch.IntTensor(length))
 
     def decode(self, t, length, raw=False):
